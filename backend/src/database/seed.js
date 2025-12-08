@@ -84,6 +84,15 @@ const seed = async () => {
       console.log(`   + Passageiro criado: ${p.name}`);
     }
 
+    console.log("🚖 Criando uma corrida PENDING de teste...");
+    await runQuery(
+      `INSERT INTO rides (passenger_id, driver_id, origin, destination, price, status) 
+       VALUES (?, ?, ?, ?, ?, ?)`,
+      [4, 1, "Rua A, 100", "Shopping Central", 25.50, "pending"]
+    );
+    
+    console.log("   + Corrida criada para o motorista ID 1");
+
     console.log("\n✅ Seed finalizado com sucesso!");
     console.log("   Login sugerido: carlos@driver.com | Senha: '123456'");
 
