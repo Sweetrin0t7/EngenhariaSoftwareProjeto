@@ -21,3 +21,6 @@ logs/
 
 # Build / dist (se houver)
 dist/
+
+# Ignorar script de seed
+src/database/seed.js

@@ -4,19 +4,20 @@ dotenv.config();
 
 import express    from "express"                   ;
 import authRoutes from "./src/routes/authRoutes.js";
+import driverRoutes from "./src/routes/driverRoutes.js";
+import rideRoutes from "./src/routes/rideRoutes.js";
 
 const app = express();
 app.use(express.json());
 
-// rotas
 app.use("/auth", authRoutes);
+app.use("/api/drivers", driverRoutes);
+app.use("/api/rides", rideRoutes);
 
-// rota teste
 app.get("/", (req, res) => {
-  res.json({ message: "API CarboRide rodando 🚗💨" });
+  res.json({ message: "API CarboRide rodando" });
 });
 
-// porta
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`Servidor rodando na porta ${PORT}`);
