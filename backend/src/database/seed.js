@@ -16,10 +16,9 @@ const db = new sqlite3.Database(dbPath, (err) => {
     console.error("Erro ao conectar no SQLite:", err.message);
     process.exit(1);
   }
-  console.log("🌱 Conectado ao SQLite para semear dados...");
+  console.log("Conectado ao SQLite para semear dados...");
 });
 
-// Função auxiliar para transformar db.run em Promise (permite usar await)
 const runQuery = (query, params = []) => {
   return new Promise((resolve, reject) => {
     db.run(query, params, function (err) {
@@ -44,7 +43,7 @@ const seed = async () => {
   ];
 
   try {
-    console.log("🗑️  Limpando tabelas...");
+    console.log("Limpando tabelas...");
     await runQuery("PRAGMA foreign_keys = OFF");
     await runQuery("DELETE FROM rides");
     await runQuery("DELETE FROM rides_requests");
@@ -54,11 +53,9 @@ const seed = async () => {
     await runQuery("DELETE FROM sqlite_sequence WHERE name='driver_status'");
     await runQuery("PRAGMA foreign_keys = ON");
 
-    console.log("🚗 Inserindo motoristas e status...");
+    console.log("Inserindo motoristas e status...");
     
-    // Usamos um loop for...of para garantir que o await funcione em cada iteração
     for (const driver of drivers) {
-      // 1. Cria o usuário
       const result = await runQuery(
         "INSERT INTO users (name, email, password, role) VALUES (?, ?, ?, ?)",
         [driver.name, driver.email, passwordHash, driver.role]
@@ -66,7 +63,6 @@ const seed = async () => {
       
       const driverId = result.lastID;
 
-      // 2. Cria o status usando o ID recém-criado
       await runQuery(
         "INSERT INTO driver_status (driver_id, is_available) VALUES (?, ?)",
         [driverId, driver.available]
@@ -75,7 +71,7 @@ const seed = async () => {
       console.log(`   + Motorista criado: ${driver.name} (ID: ${driverId}, Disp: ${driver.available})`);
     }
 
-    console.log("🙋 Inserindo passageiros...");
+    console.log("Inserindo passageiros...");
     for (const p of passengers) {
       await runQuery(
         "INSERT INTO users (name, email, password, role) VALUES (?, ?, ?, ?)",
@@ -84,7 +80,7 @@ const seed = async () => {
       console.log(`   + Passageiro criado: ${p.name}`);
     }
 
-    console.log("🚖 Criando uma corrida PENDING de teste...");
+    console.log("Criando uma corrida PENDING de teste...");
     await runQuery(
       `INSERT INTO rides (passenger_id, driver_id, origin, destination, price, status) 
        VALUES (?, ?, ?, ?, ?, ?)`,
@@ -93,11 +89,11 @@ const seed = async () => {
     
     console.log("   + Corrida criada para o motorista ID 1");
 
-    console.log("\n✅ Seed finalizado com sucesso!");
+    console.log("\nSeed finalizado com sucesso!");
     console.log("   Login sugerido: carlos@driver.com | Senha: '123456'");
 
   } catch (error) {
-    console.error("❌ Erro fatal ao rodar seed:", error);
+    console.error("Erro fatal ao rodar seed:", error);
   } finally {
     db.close();
   }

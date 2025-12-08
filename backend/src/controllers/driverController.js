@@ -20,7 +20,6 @@ export const getPendingRides = (req, res) => {
       return res.status(500).json({ error: "Erro ao buscar corridas" });
     }
 
-    // Critério de aceite: Retorno vazio [] com status 200 se não houver pedidos
     res.status(200).json(rows || []);
   });
 };

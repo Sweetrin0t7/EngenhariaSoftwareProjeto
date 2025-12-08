@@ -6,7 +6,7 @@ const Driver = {
         JOIN driver_status ON users.id = driver_status.driver_id 
             WHERE users.role = 'driver' AND driver_status.is_available = 1`;
 
-    db.all(query, [], (err, rows) => {
+      db.all(query, [], (err, rows) => {
       callback(err, rows);
     });
   },

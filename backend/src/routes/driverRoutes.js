@@ -1,6 +1,5 @@
 import { Router } from "express";
-import { getAvailableDrivers } from "../controllers/driverController.js";
-import { getPendingRides } from "../controllers/driverController.js";
+import { getAvailableDrivers, getPendingRides} from "../controllers/driverController.js";
 
 const router = Router();
 
